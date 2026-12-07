@@ -1,5 +1,5 @@
 {% set name = "multipers" %}
-{% set version = "2.6.1" %}
+{% set version = "2.7.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,9 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 06ed980dae94ff2935968d7ea979b6fb80827ef882725886386f1730fee077ac
+  sha256: 5358e6cac741b86df080e52dabb972f6851620f8fe9e0cdfe1a952d661ee5b9d
+  patches:
+    - clang22-degree-bifiltration.patch
 
 build:
   script: |
@@ -17,7 +19,7 @@ build:
     set "CONDA_PREFIX=%PREFIX:\=/%"  # [win]
     set "CMAKE_BUILD_PARALLEL_LEVEL=%CPU_COUNT%"  # [win]
     {{ PYTHON }} -m pip install . -vv --no-build-isolation --no-deps
-  number: 1
+  number: 0
   skip: true  # [py<=39]
   missing_dso_whitelist:
     - $RPATH/multipers_core.dll              # [win]
@@ -41,7 +43,7 @@ requirements:
     - m2-patch                               # [win]
   host:
     - python
-    - numpy >=2
+    - numpy
     - python-build
     - nanobind
     - scikit-build-core
@@ -61,7 +63,7 @@ requirements:
     - python
     - tbb
     - {{ pin_compatible('numpy') }}
-    - gudhi >=3.10
+    - gudhi >=3.13
     - tqdm
     - scipy
     - joblib
@@ -71,6 +73,7 @@ requirements:
     - llvm-openmp                            # [osx]
     - libgomp                                # [linux]
     - intel-openmp                           # [win]
+    - libgcc                                 # [win]
 
 
 test:
