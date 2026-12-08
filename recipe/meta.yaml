@@ -8,8 +8,6 @@ package:
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: 36e4beff8c79d532970b34e60748817b871ae98fbcdce7f17cf4a8ea8b4bbdbc
-  patches:
-    - clang22-degree-bifiltration.patch
 
 build:
   script: |
