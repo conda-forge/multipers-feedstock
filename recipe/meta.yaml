@@ -1,13 +1,13 @@
 {% set name = "multipers" %}
-{% set version = "2.7.0" %}
+{% set version = "2.7.1" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 5358e6cac741b86df080e52dabb972f6851620f8fe9e0cdfe1a952d661ee5b9d
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 36e4beff8c79d532970b34e60748817b871ae98fbcdce7f17cf4a8ea8b4bbdbc
   patches:
     - clang22-degree-bifiltration.patch
 
