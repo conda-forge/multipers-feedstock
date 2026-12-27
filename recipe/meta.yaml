@@ -71,6 +71,7 @@ requirements:
     - llvm-openmp                            # [osx]
     - libgomp                                # [linux]
     - intel-openmp                           # [win]
+    - vcomp14                                # [win]
     - libgcc                                 # [win]
 
 
