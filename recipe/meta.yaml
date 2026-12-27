@@ -1,5 +1,5 @@
 {% set name = "multipers" %}
-{% set version = "2.7.2" %}
+{% set version = "2.7.3" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: f7e73b564c753714356abd59325a32d7a7e4e9103cc84eae385a7ffd88f0e94a
+  sha256: 59d8962fdf84b667b7cbf3735bf66e2f21717409ed511361aedf429a46bd4033
 
 build:
   script: |
